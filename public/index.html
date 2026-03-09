@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A premium calculator app with dark/light themes, calculation history, memory functions, and keyboard support.">
+    <title>Calculator App</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧮</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+   Calculator App – Main Stylesheet
+   Premium glassmorphism design with themes
+   ============================================ */
+
+        /* ---------- CSS Custom Properties (Dark Theme) ---------- */
+        :root {
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-glass: rgba(255, 255, 255, 0.04);
+            --bg-glass-hover: rgba(255, 255, 255, 0.08);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f0f0f5;
+            --text-secondary: #8888a0;
+            --text-expression: #9090a8;
+            --btn-number-bg: rgba(255, 255, 255, 0.06);
+            --btn-number-hover: rgba(255, 255, 255, 0.12);
+            --btn-operator-bg: rgba(99, 102, 241, 0.2);
+            --btn-operator-hover: rgba(99, 102, 241, 0.35);
+            --btn-operator-text: #818cf8;
+            --btn-action-bg: rgba(239, 68, 68, 0.15);
+            --btn-action-hover: rgba(239, 68, 68, 0.25);
+            --btn-action-text: #f87171;
+            --btn-equals-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --btn-equals-hover: linear-gradient(135deg, #818cf8, #a78bfa);
+            --btn-equals-text: #ffffff;
+            --btn-memory-bg: rgba(34, 197, 94, 0.12);
+            --btn-memory-hover: rgba(34, 197, 94, 0.22);
+            --btn-memory-text: #4ade80;
+            --shadow-display: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-btn-active: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-calculator: 0 25px 80px rgba(0, 0, 0, 0.6);
+            --gradient-bg: linear-gradient(145deg, #0a0a0f 0%, #13131f 50%, #0f0f18 100%);
+            --gradient-accent: linear-gradient(135deg, #6366f1, #8b5cf6, #a855f7);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --history-bg: rgba(255, 255, 255, 0.03);
+            --error-color: #f87171;
+            --transition-fast: 0.15s ease;
+            --transition-medium: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ---------- Light Theme ---------- */
+        [data-theme="light"] {
+            --bg-primary: #f5f5fa;
+            --bg-secondary: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.7);
+            --bg-glass-hover: rgba(255, 255, 255, 0.85);
+            --border-glass: rgba(0, 0, 0, 0.08);
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b6b80;
+            --text-expression: #707088;
+            --btn-number-bg: rgba(0, 0, 0, 0.04);
+            --btn-number-hover: rgba(0, 0, 0, 0.08);
+            --btn-operator-bg: rgba(99, 102, 241, 0.12);
+            --btn-operator-hover: rgba(99, 102, 241, 0.22);
+            --btn-operator-text: #4f46e5;
+            --btn-action-bg: rgba(239, 68, 68, 0.1);
+            --btn-action-hover: rgba(239, 68, 68, 0.18);
+            --btn-action-text: #dc2626;
+            --btn-equals-bg: linear-gradient(135deg, #4f46e5, #7c3aed);
+            --btn-equals-hover: linear-gradient(135deg, #6366f1, #8b5cf6);
+            --btn-memory-bg: rgba(34, 197, 94, 0.08);
+            --btn-memory-hover: rgba(34, 197, 94, 0.16);
+            --btn-memory-text: #16a34a;
+            --shadow-display: 0 4px 16px rgba(0, 0, 0, 0.06);
+            --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.06);
+            --shadow-btn-active: 0 1px 2px rgba(0, 0, 0, 0.08);
+            --shadow-calculator: 0 20px 60px rgba(0, 0, 0, 0.1);
+            --gradient-bg: linear-gradient(145deg, #f5f5fa 0%, #e8e8f0 50%, #f0f0f8 100%);
+            --history-bg: rgba(0, 0, 0, 0.02);
+            --error-color: #dc2626;
+        }
+
+        /* ---------- Reset & Base ---------- */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--gradient-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background var(--transition-medium), color var(--transition-medium);
+        }
+
+        /* ---------- App Container ---------- */
+        .app-container {
+            width: 100%;
+            width: 580px;
+            /* Force wide on desktop */
+            max-width: 100%;
+            /* Don't overflow small screens */
+            position: relative;
+        }
+
+        /* ---------- Header ---------- */
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px 20px;
+        }
+
+        .calc-header__title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .calc-header__actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-btn {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-btn:hover {
+            background: var(--bg-glass-hover);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .header-btn.active {
+            background: var(--btn-operator-bg);
+            color: var(--btn-operator-text);
+            border-color: var(--btn-operator-text);
+        }
+
+        /* ---------- Calculator Shell ---------- */
+        .calculator {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-calculator);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .calculator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-accent);
+            opacity: 0.4;
+        }
+
+        /* ---------- Display ---------- */
+        .calc-display {
+            padding: 40px 32px 24px;
+            min-height: 170px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-display__expression {
+            font-size: 1.35rem;
+            color: var(--text-expression);
+            text-align: right;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            min-height: 1.4em;
+            word-break: break-all;
+            transition: color var(--transition-fast);
+        }
+
+        .calc-display__result {
+            font-size: 3.6rem;
+            font-weight: 700;
+            text-align: right;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            min-height: 1.2em;
+            line-height: 1.2;
+            word-break: break-all;
+            transition: all var(--transition-medium);
+        }
+
+        .calc-display__result--error {
+            color: var(--error-color);
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        /* ---------- Keypad ---------- */
+        .calc-keypad {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            padding: 20px 24px 28px;
+        }
+
+        /* ---------- Buttons ---------- */
+        .calc-btn {
+            height: 78px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-family);
+            font-size: 1.35rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .calc-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .calc-btn:active::after {
+            opacity: 1;
+        }
+
+        .calc-btn--number {
+            background: var(--btn-number-bg);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-btn);
+        }
+
+        .calc-btn--number:hover {
+            background: var(--btn-number-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn), 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .calc-btn--operator {
+            background: var(--btn-operator-bg);
+            color: var(--btn-operator-text);
+            font-size: 1.5rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .calc-btn--operator:hover {
+            background: var(--btn-operator-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-btn), 0 4px 12px rgba(99, 102, 241, 0.15);
+        }
+
+        .calc-btn--action {
+            background: var(--btn-action-bg);
+            color: var(--btn-action-text);
+            font-weight: 600;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .calc-btn--action:hover {
+            background: var(--btn-action-hover);
+            transform: translateY(-2px);
+        }
+
+        .calc-btn--equals {
+            background: var(--btn-equals-bg);
+            color: var(--btn-equals-text);
+            font-size: 1.8rem;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+        }
+
+        .calc-btn--equals:hover {
+            background: var(--btn-equals-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .calc-btn--memory {
+            background: var(--btn-memory-bg);
+            color: var(--btn-memory-text);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .calc-btn--memory:hover {
+            background: var(--btn-memory-hover);
+            transform: translateY(-2px);
+        }
+
+        .calc-btn--pressed {
+            transform: scale(0.94) !important;
+            box-shadow: var(--shadow-btn-active) !important;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+
+        .calc-btn:focus-visible {
+            outline: 2px solid var(--btn-operator-text);
+            outline-offset: 2px;
+        }
+
+        /* ---------- History Panel ---------- */
+        .history-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            z-index: 10;
+            padding: 28px;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all var(--transition-medium);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-panel.open {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .history-panel__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .history-panel__title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .history-panel__close {
+            background: var(--btn-action-bg);
+            color: var(--btn-action-text);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .history-panel__close:hover {
+            background: var(--btn-action-hover);
+        }
+
+        .history-panel__clear {
+            background: none;
+            color: var(--btn-action-text);
+            border: 1px solid var(--btn-action-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+
+        .history-panel__clear:hover {
+            background: var(--btn-action-bg);
+        }
+
+        .history-panel__list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: var(--history-bg);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: 1px solid transparent;
+        }
+
+        .history-item:hover {
+            background: var(--bg-glass-hover);
+            border-color: var(--border-glass);
+            transform: translateX(4px);
+        }
+
+        .history-item__expression {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .history-item__result {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .history-panel__empty {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- Keyboard Indicator ---------- */
+        .keyboard-indicator {
+            text-align: center;
+            padding: 16px 0 0;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            opacity: 0.5;
+            letter-spacing: 0.3px;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+                padding-top: 20px;
+            }
+
+            .app-container {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .calc-display {
+                padding: 28px 20px 18px;
+                min-height: 130px;
+            }
+
+            .calc-display__result {
+                font-size: 2.6rem;
+            }
+
+            .calc-keypad {
+                gap: 10px;
+                padding: 14px 14px 18px;
+            }
+
+            .calc-btn {
+                height: 64px;
+                font-size: 1.15rem;
+                border-radius: 10px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .app-container {
+                width: 600px;
+            }
+
+            .calc-btn {
+                height: 82px;
+                font-size: 1.4rem;
+            }
+
+            .calc-display__result {
+                font-size: 3.8rem;
+            }
+
+            .calc-display__expression {
+                font-size: 1.5rem;
+            }
+
+            .calc-keypad {
+                gap: 16px;
+                padding: 24px 28px 32px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .app-container {
+                width: 650px;
+            }
+
+            .calc-btn {
+                height: 88px;
+                font-size: 1.5rem;
+            }
+
+            .calc-display {
+                padding: 48px 36px 28px;
+                min-height: 200px;
+            }
+
+            .calc-display__result {
+                font-size: 4.2rem;
+            }
+
+            .calc-display__expression {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* ---------- Animations ---------- */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .calculator {
+            animation: slideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes resultPop {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .calc-display__result {
+            animation: resultPop 0.2s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+
+    <script>
+        /* ====================================================================
+           CALCULATOR APP – Self-contained single-file version
+           Architecture: Logic → State → Components → App
+           ==================================================================== */
+
+        // ===================== PARSER MODULE =====================
+        const Parser = (() => {
+            const OPERATORS = ['+', '-', '*', '/'];
+
+            function isDigitOrDot(char) {
+                return (char >= '0' && char <= '9') || char === '.';
+            }
+
+            function tokenize(expression) {
+                const tokens = [];
+                let current = '';
+                for (let i = 0; i < expression.length; i++) {
+                    const char = expression[i];
+                    if (char === ' ') continue;
+                    if (OPERATORS.includes(char)) {
+                        if (char === '-' && current === '' && (tokens.length === 0 || tokens[tokens.length - 1].type === 'operator')) {
+                            current += char;
+                            continue;
+                        }
+                        if (current !== '') {
+                            tokens.push({ type: 'number', value: current });
+                            current = '';
+                        }
+                        tokens.push({ type: 'operator', value: char });
+                    } else if (isDigitOrDot(char)) {
+                        current += char;
+                    }
+                }
+                if (current !== '') tokens.push({ type: 'number', value: current });
+                return tokens;
+            }
+
+            function validate(tokens) {
+                if (!tokens || tokens.length === 0) return "Error: Empty expression";
+                if (tokens[0].type !== 'number') return "Error: Expression must start with a number";
+                if (tokens[tokens.length - 1].type !== 'number') return "Error: Expression must end with a number";
+                for (let i = 0; i < tokens.length - 1; i++) {
+                    if (tokens[i].type === 'operator' && tokens[i + 1].type === 'operator')
+                        return "Error: Consecutive operators are not allowed";
+                }
+                for (const token of tokens) {
+                    if (token.type === 'number' && isNaN(parseFloat(token.value)))
+                        return "Error: Invalid number";
+                }
+                return true;
+            }
+
+            return { tokenize, validate };
+        })();
+
+        // ===================== CALCULATOR MODULE =====================
+        const Calculator = (() => {
+            function add(a, b) { return a + b; }
+            function subtract(a, b) { return a - b; }
+            function multiply(a, b) { return a * b; }
+            function divide(a, b) {
+                if (b === 0) return "Error: Cannot divide by zero";
+                return a / b;
+            }
+
+            function computeWithPrecedence(tokens) {
+                let values = tokens.map(t => t.type === 'number' ? parseFloat(t.value) : t.value);
+                // Pass 1: * and /
+                let i = 1;
+                while (i < values.length) {
+                    if (values[i] === '*' || values[i] === '/') {
+                        let result = values[i] === '*' ? multiply(values[i - 1], values[i + 1]) : divide(values[i - 1], values[i + 1]);
+                        if (typeof result === 'string') return result;
+                        values.splice(i - 1, 3, result);
+                    } else { i += 2; }
+                }
+                // Pass 2: + and -
+                i = 1;
+                while (i < values.length) {
+                    if (values[i] === '+' || values[i] === '-') {
+                        let result = values[i] === '+' ? add(values[i - 1], values[i + 1]) : subtract(values[i - 1], values[i + 1]);
+                        values.splice(i - 1, 3, result);
+                    } else { i += 2; }
+                }
+                return values[0];
+            }
+
+            function evaluate(expression) {
+                if (!expression || expression.trim() === '') return "Error: Empty expression";
+                const tokens = Parser.tokenize(expression);
+                const validation = Parser.validate(tokens);
+                if (validation !== true) return validation;
+                try {
+                    const result = computeWithPrecedence(tokens);
+                    if (typeof result === 'string') return result;
+                    if (!isFinite(result)) return "Error: Invalid result";
+                    return result;
+                } catch (e) { return "Error: Invalid expression"; }
+            }
+
+            return { evaluate };
+        })();
+
+        // ===================== HELPERS =====================
+        function isOperator(char) { return ['+', '-', '*', '/'].includes(char); }
+
+        // ===================== STORE MODULE =====================
+        function createStore() {
+            let state = { currentExpression: '', result: '', history: [], memory: 0 };
+            const listeners = [];
+            function notify() { listeners.forEach(fn => fn({ ...state, history: [...state.history] })); }
+
+            return {
+                getState() { return { ...state }; },
+                subscribe(listener) {
+                    listeners.push(listener);
+                    listener({ ...state, history: [...state.history] });
+                    return () => { const idx = listeners.indexOf(listener); if (idx > -1) listeners.splice(idx, 1); };
+                },
+                appendToExpression(char) { state.currentExpression += char; state.result = ''; notify(); },
+                setResult(value) { state.result = value; notify(); },
+                clearExpression() { state.currentExpression = ''; state.result = ''; notify(); },
+                deleteLastChar() { state.currentExpression = state.currentExpression.slice(0, -1); notify(); },
+                setExpression(expr) { state.currentExpression = expr; notify(); },
+                saveToHistory(expression, result) {
+                    state.history.unshift({ expression, result, timestamp: Date.now() });
+                    if (state.history.length > 20) state.history = state.history.slice(0, 20);
+                    notify();
+                },
+                clearHistory() { state.history = []; notify(); },
+                memoryAdd(value) { if (typeof value === 'number' && isFinite(value)) { state.memory += value; notify(); } },
+                memorySub(value) { if (typeof value === 'number' && isFinite(value)) { state.memory -= value; notify(); } },
+                memoryRecall() { return state.memory; },
+                memoryClear() { state.memory = 0; notify(); }
+            };
+        }
+
+        // ===================== BUTTON COMPONENT =====================
+        function createButton(label, type, onClick) {
+            const btn = document.createElement('button');
+            btn.textContent = label;
+            btn.className = `calc-btn calc-btn--${type}`;
+            btn.id = `btn-${label.replace(/[^a-zA-Z0-9]/g, '_')}`;
+            btn.setAttribute('data-value', label);
+            btn.setAttribute('data-type', type);
+            btn.addEventListener('click', () => {
+                btn.classList.add('calc-btn--pressed');
+                setTimeout(() => btn.classList.remove('calc-btn--pressed'), 150);
+                onClick(label);
+            });
+            return btn;
+        }
+
+        // ===================== DISPLAY COMPONENT =====================
+        function createDisplay(store) {
+            const display = document.createElement('div');
+            display.className = 'calc-display';
+            display.id = 'calculator-display';
+
+            const expressionEl = document.createElement('div');
+            expressionEl.className = 'calc-display__expression';
+            expressionEl.id = 'display-expression';
+
+            const resultEl = document.createElement('div');
+            resultEl.className = 'calc-display__result';
+            resultEl.id = 'display-result';
+
+            display.appendChild(expressionEl);
+            display.appendChild(resultEl);
+
+            store.subscribe((state) => {
+                expressionEl.textContent = state.currentExpression || '0';
+                if (state.result !== '' && state.result !== undefined) {
+                    if (typeof state.result === 'number') {
+                        resultEl.textContent = Number.isInteger(state.result) && Math.abs(state.result) < 1e15
+                            ? state.result.toLocaleString('en-US')
+                            : parseFloat(state.result.toFixed(10)).toString();
+                    } else {
+                        resultEl.textContent = state.result;
+                    }
+                    resultEl.classList.toggle('calc-display__result--error',
+                        typeof state.result === 'string' && state.result.startsWith('Error'));
+                } else {
+                    resultEl.textContent = '';
+                    resultEl.classList.remove('calc-display__result--error');
+                }
+            });
+
+            return display;
+        }
+
+        // ===================== KEYPAD COMPONENT =====================
+        function createKeypad(handlers) {
+            const keypad = document.createElement('div');
+            keypad.className = 'calc-keypad';
+            keypad.id = 'calculator-keypad';
+
+            const layout = [
+                ['M+', 'memory'], ['M-', 'memory'], ['MR', 'memory'], ['MC', 'memory'],
+                ['C', 'action'], ['⌫', 'action'], ['%', 'operator'], ['/', 'operator'],
+                ['7', 'number'], ['8', 'number'], ['9', 'number'], ['*', 'operator'],
+                ['4', 'number'], ['5', 'number'], ['6', 'number'], ['-', 'operator'],
+                ['1', 'number'], ['2', 'number'], ['3', 'number'], ['+', 'operator'],
+                ['±', 'action'], ['0', 'number'], ['.', 'number'], ['=', 'equals'],
+            ];
+
+            layout.forEach(([label, type]) => {
+                let handler;
+                switch (label) {
+                    case 'C': handler = () => handlers.onClear(); break;
+                    case '⌫': handler = () => handlers.onDelete(); break;
+                    case '=': handler = () => handlers.onEquals(); break;
+                    case '.': handler = () => handlers.onDot(); break;
+                    case '±': handler = () => handlers.onNegate(); break;
+                    case '%': handler = () => handlers.onPercent(); break;
+                    case 'M+': handler = () => handlers.onMemory('add'); break;
+                    case 'M-': handler = () => handlers.onMemory('sub'); break;
+                    case 'MR': handler = () => handlers.onMemory('recall'); break;
+                    case 'MC': handler = () => handlers.onMemory('clear'); break;
+                    default:
+                        handler = type === 'operator' ? () => handlers.onOperator(label) : () => handlers.onDigit(label);
+                }
+                keypad.appendChild(createButton(label, type, handler));
+            });
+
+            return keypad;
+        }
+
+        // ===================== HISTORY PANEL =====================
+        function createHistoryPanel(store) {
+            const panel = document.createElement('div');
+            panel.className = 'history-panel';
+            panel.id = 'history-panel';
+
+            const header = document.createElement('div');
+            header.className = 'history-panel__header';
+
+            const titleRow = document.createElement('div');
+            titleRow.style.display = 'flex';
+            titleRow.style.alignItems = 'center';
+            titleRow.style.gap = '12px';
+
+            const title = document.createElement('span');
+            title.className = 'history-panel__title';
+            title.textContent = 'History';
+
+            const clearBtn = document.createElement('button');
+            clearBtn.className = 'history-panel__clear';
+            clearBtn.textContent = 'Clear All';
+            clearBtn.addEventListener('click', () => store.clearHistory());
+
+            titleRow.appendChild(title);
+            titleRow.appendChild(clearBtn);
+
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'history-panel__close';
+            closeBtn.innerHTML = '✕';
+            closeBtn.addEventListener('click', () => {
+                panel.classList.remove('open');
+                document.getElementById('btn-history').classList.remove('active');
+            });
+
+            header.appendChild(titleRow);
+            header.appendChild(closeBtn);
+            panel.appendChild(header);
+
+            const list = document.createElement('ul');
+            list.className = 'history-panel__list';
+            panel.appendChild(list);
+
+            store.subscribe((state) => {
+                list.innerHTML = '';
+                if (state.history.length === 0) {
+                    const empty = document.createElement('li');
+                    empty.className = 'history-panel__empty';
+                    empty.textContent = 'No calculations yet';
+                    list.appendChild(empty);
+                    return;
+                }
+                state.history.forEach((entry) => {
+                    const item = document.createElement('li');
+                    item.className = 'history-item';
+                    const expr = document.createElement('div');
+                    expr.className = 'history-item__expression';
+                    expr.textContent = entry.expression;
+                    const result = document.createElement('div');
+                    result.className = 'history-item__result';
+                    result.textContent = '= ' + (typeof entry.result === 'number' ? entry.result.toLocaleString('en-US') : entry.result);
+                    item.appendChild(expr);
+                    item.appendChild(result);
+                    item.addEventListener('click', () => {
+                        store.setExpression(entry.expression);
+                        store.setResult(entry.result);
+                        panel.classList.remove('open');
+                        document.getElementById('btn-history').classList.remove('active');
+                    });
+                    list.appendChild(item);
+                });
+            });
+
+            return panel;
+        }
+
+        // ===================== APP INIT =====================
+        function init() {
+            const store = createStore();
+            const app = document.getElementById('app');
+            const container = document.createElement('div');
+            container.className = 'app-container';
+
+            // Header
+            const header = document.createElement('div');
+            header.className = 'calc-header';
+            const titleEl = document.createElement('span');
+            titleEl.className = 'calc-header__title';
+            titleEl.textContent = 'Calculator';
+            const actions = document.createElement('div');
+            actions.className = 'calc-header__actions';
+
+            const historyBtn = document.createElement('button');
+            historyBtn.className = 'header-btn';
+            historyBtn.id = 'btn-history';
+            historyBtn.innerHTML = '🕘';
+            historyBtn.title = 'History';
+            historyBtn.addEventListener('click', () => {
+                document.querySelector('.history-panel').classList.toggle('open');
+                historyBtn.classList.toggle('active');
+            });
+
+            const themeBtn = document.createElement('button');
+            themeBtn.className = 'header-btn';
+            themeBtn.id = 'btn-theme';
+            themeBtn.innerHTML = '☀️';
+            themeBtn.title = 'Toggle theme';
+            themeBtn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme');
+                const next = current === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', next);
+                themeBtn.innerHTML = next === 'light' ? '🌙' : '☀️';
+            });
+
+            actions.appendChild(historyBtn);
+            actions.appendChild(themeBtn);
+            header.appendChild(titleEl);
+            header.appendChild(actions);
+            container.appendChild(header);
+
+            // Calculator shell
+            const calculator = document.createElement('div');
+            calculator.className = 'calculator';
+            calculator.id = 'calculator';
+
+            // Handlers
+            let justEvaluated = false;
+            const handlers = {
+                onDigit(digit) {
+                    if (justEvaluated) { store.clearExpression(); justEvaluated = false; }
+                    store.appendToExpression(digit);
+                },
+                onOperator(op) {
+                    const state = store.getState();
+                    let expr = state.currentExpression;
+                    if (justEvaluated && state.result !== '' && typeof state.result === 'number') {
+                        store.setExpression(String(state.result));
+                        expr = String(state.result);
+                        justEvaluated = false;
+                    }
+                    if (expr === '' && op !== '-') return;
+                    if (expr.length > 0 && isOperator(expr[expr.length - 1])) {
+                        store.setExpression(expr.slice(0, -1) + op); return;
+                    }
+                    store.appendToExpression(op);
+                },
+                onEquals() {
+                    const state = store.getState();
+                    if (!state.currentExpression) return;
+                    const result = Calculator.evaluate(state.currentExpression);
+                    store.setResult(result);
+                    if (typeof result === 'number') store.saveToHistory(state.currentExpression, result);
+                    justEvaluated = true;
+                },
+                onClear() { store.clearExpression(); justEvaluated = false; },
+                onDelete() {
+                    if (justEvaluated) { store.clearExpression(); justEvaluated = false; return; }
+                    store.deleteLastChar();
+                },
+                onDot() {
+                    const state = store.getState();
+                    const expr = state.currentExpression;
+                    if (justEvaluated) { store.clearExpression(); store.appendToExpression('0.'); justEvaluated = false; return; }
+                    const parts = expr.split(/[\+\-\*\/]/);
+                    const lastPart = parts[parts.length - 1];
+                    if (lastPart && lastPart.includes('.')) return;
+                    if (expr === '' || isOperator(expr[expr.length - 1])) { store.appendToExpression('0.'); }
+                    else { store.appendToExpression('.'); }
+                },
+                onNegate() {
+                    const state = store.getState();
+                    if (justEvaluated && typeof state.result === 'number') {
+                        store.setExpression(String(-state.result)); store.setResult(-state.result); return;
+                    }
+                    const expr = state.currentExpression;
+                    if (expr && !isNaN(parseFloat(expr)) && !/[\+\-\*\/]/.test(expr.slice(1))) {
+                        store.setExpression(String(-parseFloat(expr)));
+                    }
+                },
+                onPercent() {
+                    const state = store.getState();
+                    const expr = state.currentExpression;
+                    if (expr && !isNaN(parseFloat(expr))) {
+                        const parts = expr.split(/[\+\-\*\/]/);
+                        const lastPart = parts[parts.length - 1];
+                        if (lastPart) {
+                            const pv = parseFloat(lastPart) / 100;
+                            store.setExpression(expr.slice(0, expr.length - lastPart.length) + String(pv));
+                        }
+                    }
+                },
+                onMemory(action) {
+                    const state = store.getState();
+                    let value = state.result;
+                    if (value === '' || value === undefined) value = parseFloat(state.currentExpression);
+                    switch (action) {
+                        case 'add': if (typeof value === 'number' && isFinite(value)) store.memoryAdd(value); break;
+                        case 'sub': if (typeof value === 'number' && isFinite(value)) store.memorySub(value); break;
+                        case 'recall':
+                            if (justEvaluated) { store.clearExpression(); justEvaluated = false; }
+                            store.appendToExpression(String(store.memoryRecall())); break;
+                        case 'clear': store.memoryClear(); break;
+                    }
+                }
+            };
+
+            calculator.appendChild(createDisplay(store));
+            calculator.appendChild(createKeypad(handlers));
+            calculator.appendChild(createHistoryPanel(store));
+            container.appendChild(calculator);
+
+            const hint = document.createElement('div');
+            hint.className = 'keyboard-indicator';
+            hint.textContent = '⌨ Keyboard supported';
+            container.appendChild(hint);
+            app.appendChild(container);
+
+            // Keyboard
+            document.addEventListener('keydown', (e) => {
+                const key = e.key;
+                if (['Enter', 'Backspace', 'Escape', 'Delete'].includes(key) || /^[0-9\+\-\*\/\.\%]$/.test(key)) e.preventDefault();
+                if (/^[0-9]$/.test(key)) { handlers.onDigit(key); highlightBtn(key); }
+                else if (['+', '-', '*', '/'].includes(key)) { handlers.onOperator(key); highlightBtn(key); }
+                else if (key === '.') { handlers.onDot(); highlightBtn('.'); }
+                else if (key === 'Enter' || key === '=') { handlers.onEquals(); highlightBtn('='); }
+                else if (key === 'Backspace') { handlers.onDelete(); highlightBtn('⌫'); }
+                else if (key === 'Escape' || key === 'Delete') { handlers.onClear(); highlightBtn('C'); }
+                else if (key === '%') { handlers.onPercent(); highlightBtn('%'); }
+            });
+
+            function highlightBtn(value) {
+                const btn = document.querySelector(`[data-value="${value}"]`);
+                if (btn) { btn.classList.add('calc-btn--pressed'); setTimeout(() => btn.classList.remove('calc-btn--pressed'), 150); }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
